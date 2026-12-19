@@ -16,6 +16,10 @@ import {
   Users,
   PhoneCall,
   Loader2,
+  Star,
+  HeartPulse,
+  CalendarX2,
+  Tag,
 } from "lucide-react"
 
 import { createClient } from "@/lib/supabase/client"
@@ -43,6 +47,42 @@ import {
 import { AUTOMATION_TEMPLATES, type TemplateSlug } from "@/lib/automations/templates"
 import { triggerMeta, formatRelative, isKnownTrigger } from "@/lib/automations/trigger-meta"
 import { cn } from "@/lib/utils"
+import { isClinicTrigger } from "@/lib/clinic/trigger-vars"
+
+function TemplateGrid({
+  title,
+  slugs,
+  onPick,
+}: {
+  title: string
+  slugs: TemplateSlug[]
+  onPick: (slug: TemplateSlug) => void
+}) {
+  return (
+    <section>
+      <h2 className="mb-3 text-sm font-semibold text-muted-foreground">{title}</h2>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {slugs.map((slug) => {
+          const tpl = AUTOMATION_TEMPLATES[slug]
+          const Icon = TEMPLATE_ICON[slug]
+          return (
+            <button
+              key={slug}
+              onClick={() => onPick(slug)}
+              className="group flex flex-col items-start rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary/50 hover:bg-card/80"
+            >
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/15">
+                <Icon className="h-5 w-5" />
+              </div>
+              <div className="text-sm font-semibold text-foreground">{tpl.name}</div>
+              <p className="mt-1 text-xs text-muted-foreground">{tpl.description}</p>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
 
 const TEMPLATE_ORDER: TemplateSlug[] = [
   "welcome_message",
@@ -51,11 +91,22 @@ const TEMPLATE_ORDER: TemplateSlug[] = [
   "follow_up_reminder",
 ]
 
+const CLINIC_TEMPLATE_ORDER: TemplateSlug[] = [
+  "clinic_review_request",
+  "clinic_aftercare",
+  "clinic_no_show_followup",
+  "clinic_tag_patients",
+]
+
 const TEMPLATE_ICON: Record<TemplateSlug, typeof Zap> = {
   welcome_message: MessageCircle,
   out_of_office: Clock,
   lead_qualifier: Users,
   follow_up_reminder: PhoneCall,
+  clinic_review_request: Star,
+  clinic_aftercare: HeartPulse,
+  clinic_no_show_followup: CalendarX2,
+  clinic_tag_patients: Tag,
 }
 
 export default function AutomationsPage() {
@@ -158,6 +209,8 @@ export default function AutomationsPage() {
   }
 
   const showTemplates = automations.length < 3
+  // Dental templates stay visible until the first appointment automation exists.
+  const showClinicTemplates = !automations.some((a) => isClinicTrigger(a.trigger_type))
 
   return (
     <div className="space-y-6">
@@ -180,28 +233,15 @@ export default function AutomationsPage() {
       </div>
 
       {showTemplates && (
-        <section>
-          <h2 className="mb-3 text-sm font-semibold text-muted-foreground">{t("templatesTitle")}</h2>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {TEMPLATE_ORDER.map((slug) => {
-              const t = AUTOMATION_TEMPLATES[slug]
-              const Icon = TEMPLATE_ICON[slug]
-              return (
-                <button
-                  key={slug}
-                  onClick={() => startFromTemplate(slug)}
-                  className="group flex flex-col items-start rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary/50 hover:bg-card/80"
-                >
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/15">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="text-sm font-semibold text-foreground">{t.name}</div>
-                  <p className="mt-1 text-xs text-muted-foreground">{t.description}</p>
-                </button>
-              )
-            })}
-          </div>
-        </section>
+        <TemplateGrid title={t("templatesTitle")} slugs={TEMPLATE_ORDER} onPick={startFromTemplate} />
+      )}
+
+      {showClinicTemplates && (
+        <TemplateGrid
+          title={t("clinicTemplatesTitle")}
+          slugs={CLINIC_TEMPLATE_ORDER}
+          onPick={startFromTemplate}
+        />
       )}
 
       {automations.length === 0 ? (

@@ -491,7 +491,15 @@ export type AutomationTriggerType =
   | 'time_based'
   /** Customer tapped a reply button / list row whose id matches; lets
    *  multi-step menus be chained across automations. */
-  | 'interactive_reply';
+  | 'interactive_reply'
+  /** Clinic appointment lifecycle (migration 073). Fired from the
+   *  appointment-events outbox; details arrive as `{{vars.*}}`. */
+  | 'appointment_booked'
+  | 'appointment_confirmed'
+  | 'appointment_rescheduled'
+  | 'appointment_cancelled'
+  | 'appointment_completed'
+  | 'appointment_no_show';
 
 export type AutomationStepType =
   | 'send_message'

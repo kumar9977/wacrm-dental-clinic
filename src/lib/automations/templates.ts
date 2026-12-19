@@ -11,6 +11,10 @@ export type TemplateSlug =
   | 'out_of_office'
   | 'lead_qualifier'
   | 'follow_up_reminder'
+  | 'clinic_review_request'
+  | 'clinic_aftercare'
+  | 'clinic_no_show_followup'
+  | 'clinic_tag_patients'
 
 export interface TemplateStepSeed {
   step_type: AutomationStepType
@@ -30,6 +34,19 @@ export interface AutomationTemplateDefinition {
 }
 
 const t = getT('StarterAutomations')
+
+/**
+ * Automation variables for the clinic template texts. The catalogue
+ * uses plain ICU placeholders (`{first_name}`); the literal
+ * `{{vars.first_name}}` the engine interpolates is passed in as a value,
+ * since braces are ICU syntax.
+ */
+const CLINIC_VARS = {
+  first_name: '{{vars.first_name}}',
+  clinic: '{{vars.clinic}}',
+  service: '{{vars.service}}',
+  time: '{{vars.time}}',
+}
 
 /** Comma-separated keyword list from the catalogue → trimmed array. */
 function keywords(key: string): string[] {
@@ -130,6 +147,69 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_config: {
           text: t('follow_up_reminder.text'),
         },
+      },
+    ],
+  },
+  // ── Dental clinic (appointment triggers, migration 073) ──────────
+  clinic_review_request: {
+    slug: 'clinic_review_request',
+    name: t('clinic_review_request.name'),
+    description: t('clinic_review_request.description'),
+    trigger_type: 'appointment_completed',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 2, unit: 'hours' },
+      },
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: t('clinic_review_request.text', CLINIC_VARS),
+        },
+      },
+    ],
+  },
+  clinic_aftercare: {
+    slug: 'clinic_aftercare',
+    name: t('clinic_aftercare.name'),
+    description: t('clinic_aftercare.description'),
+    trigger_type: 'appointment_completed',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: t('clinic_aftercare.text', CLINIC_VARS),
+        },
+      },
+    ],
+  },
+  clinic_no_show_followup: {
+    slug: 'clinic_no_show_followup',
+    name: t('clinic_no_show_followup.name'),
+    description: t('clinic_no_show_followup.description'),
+    trigger_type: 'appointment_no_show',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: t('clinic_no_show_followup.text', CLINIC_VARS),
+        },
+      },
+    ],
+  },
+  clinic_tag_patients: {
+    slug: 'clinic_tag_patients',
+    name: t('clinic_tag_patients.name'),
+    description: t('clinic_tag_patients.description'),
+    trigger_type: 'appointment_booked',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' },
       },
     ],
   },

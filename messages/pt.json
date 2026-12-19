@@ -1184,7 +1184,8 @@
         "duplicateError": "Falha ao duplicar",
         "deleteError": "Falha ao excluir"
       },
-      "loadFailed": "Falha ao carregar as automações"
+      "loadFailed": "Falha ao carregar as automações",
+      "clinicTemplatesTitle": "Modelos para clínica odontológica"
     },
     "edit": {
       "loading": "Carregando...",
@@ -1263,6 +1264,30 @@
         "time_based": {
           "label": "Por horário",
           "hint": "Em um agendamento recorrente"
+        },
+        "appointment_booked": {
+          "label": "Consulta agendada",
+          "hint": "Um paciente agenda (bot do WhatsApp ou painel)"
+        },
+        "appointment_confirmed": {
+          "label": "Consulta confirmada",
+          "hint": "Uma consulta pendente é confirmada"
+        },
+        "appointment_rescheduled": {
+          "label": "Consulta remarcada",
+          "hint": "Uma consulta futura muda de horário"
+        },
+        "appointment_cancelled": {
+          "label": "Consulta cancelada",
+          "hint": "O paciente ou a clínica cancela uma consulta"
+        },
+        "appointment_completed": {
+          "label": "Atendimento concluído",
+          "hint": "Uma consulta é marcada como concluída"
+        },
+        "appointment_no_show": {
+          "label": "Paciente faltou",
+          "hint": "Uma consulta é marcada como falta"
         }
       },
       "trigger": "Gatilho",
@@ -1394,6 +1419,13 @@
         },
         "when": "quando {subject}",
         "noUrl": "sem URL"
+      },
+      "triggerGroups": {
+        "clinic": "Clínica odontológica"
+      },
+      "clinicVars": {
+        "hint": "Use estas variáveis nas suas mensagens. Toque em uma para copiar.",
+        "copied": "{name} copiado"
       }
     }
   },
@@ -2566,6 +2598,25 @@
       "name": "Lembrete de acompanhamento",
       "description": "Envie um lembrete se o contato não responder em 24 horas.",
       "text": "Passando para saber — ficou com mais alguma dúvida? Estamos à disposição!"
+    },
+    "clinic_review_request": {
+      "name": "Pedido de avaliação após a consulta",
+      "description": "Duas horas depois de concluir um atendimento, agradeça ao paciente e peça uma avaliação no Google. Adicione seu link de avaliação antes de ativar.",
+      "text": "Oi {first_name}, obrigado por visitar a {clinic} hoje! 😊 Se você gostou do atendimento, poderia deixar uma avaliação rápida no Google? Isso ajuda muito outros pacientes a nos encontrar.\n\n⭐ Avalie aqui: (cole seu link de avaliação do Google)"
+    },
+    "clinic_aftercare": {
+      "name": "Cuidados pós-atendimento",
+      "description": "Envie dicas de cuidados assim que um atendimento for marcado como concluído.",
+      "text": "Oi {first_name}, obrigado por vir hoje para o seu {service}. Algumas dicas de cuidados:\n• Não coma nem tome bebidas quentes por 1 hora\n• Evite alimentos muito quentes, gelados ou grudentos por 24 horas\n• Escove com cuidado a área tratada hoje à noite\n\nDor, inchaço ou sangramento que preocupe você? É só responder aqui que nossa equipe ajuda. 🦷"
+    },
+    "clinic_no_show_followup": {
+      "name": "Acompanhamento de consulta perdida",
+      "description": "Entre em contato com gentileza quando um paciente faltar e convide-o a remarcar.",
+      "text": "Oi {first_name}, sentimos sua falta na consulta de {service} hoje às {time}. Esperamos que esteja tudo bem! 🙏 Responda *oi* quando quiser e encontramos um novo horário."
+    },
+    "clinic_tag_patients": {
+      "name": "Etiquetar pacientes agendados",
+      "description": "Adicione uma etiqueta (ex.: \"Paciente\") a cada contato que agenda, para segmentar suas transmissões. Escolha a etiqueta antes de ativar."
     }
   },
   "StarterFlows": {

@@ -1184,7 +1184,8 @@
         "duplicateError": "Error al duplicar",
         "deleteError": "Error al eliminar"
       },
-      "loadFailed": "No se pudieron cargar las automatizaciones"
+      "loadFailed": "No se pudieron cargar las automatizaciones",
+      "clinicTemplatesTitle": "Plantillas para clínica dental"
     },
     "edit": {
       "loading": "Cargando...",
@@ -1263,6 +1264,30 @@
         "time_based": {
           "label": "Por horario",
           "hint": "Según una programación recurrente"
+        },
+        "appointment_booked": {
+          "label": "Cita reservada",
+          "hint": "Un paciente reserva (bot de WhatsApp o panel)"
+        },
+        "appointment_confirmed": {
+          "label": "Cita confirmada",
+          "hint": "Se confirma una cita pendiente"
+        },
+        "appointment_rescheduled": {
+          "label": "Cita reprogramada",
+          "hint": "Una cita próxima cambia de horario"
+        },
+        "appointment_cancelled": {
+          "label": "Cita cancelada",
+          "hint": "El paciente o la clínica cancela una cita"
+        },
+        "appointment_completed": {
+          "label": "Visita completada",
+          "hint": "Una cita se marca como completada"
+        },
+        "appointment_no_show": {
+          "label": "Paciente no asistió",
+          "hint": "Una cita se marca como inasistencia"
         }
       },
       "trigger": "Disparador",
@@ -1394,6 +1419,13 @@
         },
         "when": "cuando {subject}",
         "noUrl": "sin URL"
+      },
+      "triggerGroups": {
+        "clinic": "Clínica dental"
+      },
+      "clinicVars": {
+        "hint": "Úsalas en tus mensajes. Toca una para copiarla.",
+        "copied": "Copiado {name}"
       }
     }
   },
@@ -2566,6 +2598,25 @@
       "name": "Recordatorio de seguimiento",
       "description": "Envía un recordatorio si un contacto no ha respondido en 24 horas.",
       "text": "Solo para dar seguimiento: ¿tienes alguna otra pregunta? ¡Con gusto te ayudamos!"
+    },
+    "clinic_review_request": {
+      "name": "Solicitud de reseña tras la visita",
+      "description": "Dos horas después de completar una visita, agradece al paciente y pídele una reseña en Google. Añade tu enlace de reseñas antes de activarla.",
+      "text": "Hola {first_name}, ¡gracias por visitar {clinic} hoy! 😊 Si quedaste contento con la atención, ¿nos dejarías una breve reseña en Google? Ayuda mucho a otros pacientes a encontrarnos.\n\n⭐ Déjanos tu reseña aquí: (pega tu enlace de reseñas de Google)"
+    },
+    "clinic_aftercare": {
+      "name": "Cuidados posteriores",
+      "description": "Envía consejos de cuidado en cuanto una visita se marca como completada.",
+      "text": "Hola {first_name}, gracias por venir hoy a tu {service}. Algunos consejos de cuidado:\n• No comas ni tomes bebidas calientes durante 1 hora\n• Evita alimentos muy calientes, fríos o pegajosos durante 24 horas\n• Cepilla con suavidad la zona tratada esta noche\n\n¿Dolor, hinchazón o sangrado que te preocupe? Responde aquí y nuestro equipo te ayudará. 🦷"
+    },
+    "clinic_no_show_followup": {
+      "name": "Seguimiento de cita perdida",
+      "description": "Contacta con amabilidad cuando un paciente no asiste e invítalo a reservar de nuevo.",
+      "text": "Hola {first_name}, te echamos de menos en tu cita de {service} hoy a las {time}. ¡Esperamos que todo esté bien! 🙏 Responde *hola* cuando quieras y te buscamos un nuevo horario."
+    },
+    "clinic_tag_patients": {
+      "name": "Etiquetar pacientes con cita",
+      "description": "Etiqueta a cada contacto que reserva (p. ej. \"Paciente\") para incluirlo en difusiones. Elige la etiqueta antes de activarla."
     }
   },
   "StarterFlows": {

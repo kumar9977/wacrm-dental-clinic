@@ -18,6 +18,7 @@ import {
   engineSendMedia,
   engineSendText,
 } from '@/lib/flows/meta-send'
+import { processClinicEvents } from './events'
 import { handleClinicMessage, type BotDeps, type BotInput, type BotSession, type UpcomingAppointment } from './bot'
 import { LIVE_STATUSES, type ClinicSettings } from './types'
 import type { BusyInterval } from './slots'
@@ -291,7 +292,12 @@ export async function dispatchInboundToClinicBot(args: DispatchArgs): Promise<{ 
       },
     }
 
-    return await handleClinicMessage(deps, args.message)
+    const result = await handleClinicMessage(deps, args.message)
+    // A booking / reschedule / cancel the bot just made has queued an
+    // appointment event; fire its automations now rather than at the
+    // next cron tick. Never throws.
+    await processClinicEvents({ accountId: args.accountId })
+    return result
   } catch (err) {
     console.error('[clinic] bot dispatch failed:', err)
     return { consumed: false }
