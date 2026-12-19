@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "facebook": {
+      "source": {
+        "source": "github",
+        "repo": "facebook/agentic-tools"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "devtools@facebook": true
+  }
+}
