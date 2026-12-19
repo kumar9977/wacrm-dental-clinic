@@ -10,7 +10,11 @@ import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
 import {
   Bell,
   Bot,
+  CalendarDays,
   Crown,
+  HeartPulse,
+  Settings2,
+  Stethoscope,
   GitBranch,
   LayoutDashboard,
   LogOut,
@@ -99,6 +103,15 @@ const navItems: NavItem[] = [
   { href: "/automations", labelKey: "automations", icon: Zap },
   { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
   { href: "/agents", labelKey: "aiAgents", icon: Bot },
+];
+
+// Clinic booking module (migration 071). Its own group at the top so
+// front-desk staff land on their day's work first.
+const clinicNavItems: NavItem[] = [
+  { href: "/clinic", labelKey: "clinicOverview", icon: HeartPulse },
+  { href: "/clinic/calendar", labelKey: "clinicAppointments", icon: CalendarDays },
+  { href: "/clinic/patients", labelKey: "clinicPatients", icon: Stethoscope },
+  { href: "/clinic/setup", labelKey: "clinicSetup", icon: Settings2 },
 ];
 
 const bottomNavItems = [
@@ -207,6 +220,35 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
         {/* Main navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4">
+          <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/70">
+            {t("clinicSection")}
+          </p>
+          <ul className="flex flex-col gap-1">
+            {clinicNavItems.map((item) => {
+              const isActive =
+                item.href === "/clinic" ? pathname === "/clinic" : pathname.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
+                      isActive
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    )}
+                  >
+                    <item.icon className="h-4 w-4" />
+                    <span className="flex-1">{t(item.labelKey as string)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="px-3 pt-5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/70">
+            {t("crmSection")}
+          </p>
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => {
               const isActive =

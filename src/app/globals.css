@@ -243,3 +243,11 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+/* Clinic schedule: diagonal hatch for closed hours and breaks. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in oklab, var(--border) 55%, transparent) 6px 7px
+  );
+}
