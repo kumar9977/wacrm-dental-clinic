@@ -72,6 +72,7 @@ import {
   type StepPath,
 } from "@/lib/automations/builder-tree"
 import { cn } from "@/lib/utils"
+import { CLINIC_TRIGGERS, CLINIC_TRIGGER_VARS, isClinicTrigger } from "@/lib/clinic/trigger-vars"
 import {
   Select,
   SelectContent,
@@ -162,6 +163,9 @@ const TRIGGER_OPTIONS: { value: AutomationTriggerType }[] = [
   { value: "tag_added" },
   { value: "time_based" },
 ]
+
+/** Clinic appointment triggers, shown in their own group. */
+const CLINIC_TRIGGER_OPTIONS: { value: AutomationTriggerType }[] = CLINIC_TRIGGERS.map((value) => ({ value }))
 
 function cid(): string {
   return (
@@ -864,11 +868,19 @@ function TriggerCard({
                     {t(`triggers.${o.value}.label`)}
                   </option>
                 ))}
+                <optgroup label={t("triggerGroups.clinic")}>
+                  {CLINIC_TRIGGER_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {t(`triggers.${o.value}.label`)}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
               <p className="mt-1 text-[11px] text-muted-foreground">
                 {t(`triggers.${type}.hint`)}
               </p>
             </div>
+            {isClinicTrigger(type) && <ClinicVarsHint t={t} />}
             {type === "keyword_match" && (
               <KeywordMatchConfig
                 config={config as unknown as KeywordMatchTriggerConfig}
@@ -1001,6 +1013,30 @@ function KeywordMatchConfig({
             {t("config.matchWordHint")}
           </p>
         )}
+      </div>
+    </div>
+  )
+}
+
+/** Variables an appointment trigger fills in; tap one to copy it. */
+function ClinicVarsHint({ t }: { t: ReturnType<typeof useTranslations> }) {
+  return (
+    <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-2.5">
+      <p className="text-[11px] text-muted-foreground">{t("clinicVars.hint")}</p>
+      <div className="mt-2 flex flex-wrap gap-1">
+        {CLINIC_TRIGGER_VARS.map((v) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => {
+              void navigator.clipboard?.writeText(`{{vars.${v}}}`)
+              toast.success(t("clinicVars.copied", { name: `{{vars.${v}}}` }))
+            }}
+            className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10.5px] text-foreground hover:border-emerald-500/50"
+          >
+            {`{{vars.${v}}}`}
+          </button>
+        ))}
       </div>
     </div>
   )

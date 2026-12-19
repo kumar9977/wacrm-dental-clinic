@@ -81,8 +81,8 @@ as before.
 ## Reminders
 
 Reminders go out a set number of hours before each visit (default 24). Call
-the reminder endpoint every 15 minutes or so, with the same secret as the
-automations cron:
+the clinic endpoint every 1–5 minutes, with the same secret as the automations
+cron (it also fires any appointment automations still queued, see below):
 
 ```bash
 curl -H "x-cron-secret: $AUTOMATION_CRON_SECRET" https://YOUR-CRM-DOMAIN/api/clinic/cron
@@ -107,6 +107,50 @@ this message to confirm or change it.*
 Booking confirmations and changes from the dashboard are sent in the same way;
 when the patient is outside the 24-hour window the dashboard tells you it could
 not send.
+
+## Automations for appointments
+
+Automations → New → Trigger type has a **Dental clinic** group:
+
+| Trigger | Fires when |
+| --- | --- |
+| Appointment Booked | a live appointment is created (bot or dashboard) |
+| Appointment Confirmed | a pending appointment is confirmed |
+| Appointment Rescheduled | an upcoming appointment moves to a new time |
+| Appointment Cancelled | the patient or the clinic cancels |
+| Visit Completed | the appointment is marked completed |
+| Patient No-show | the appointment is marked no-show |
+
+Messages can use the booking details: `{{vars.first_name}}`,
+`{{vars.patient_name}}`, `{{vars.service}}`, `{{vars.dentist}}`,
+`{{vars.date}}`, `{{vars.time}}`, `{{vars.datetime}}`,
+`{{vars.previous_datetime}}` (reschedules), `{{vars.clinic}}`,
+`{{vars.clinic_phone}}`, `{{vars.address}}`, `{{vars.maps_url}}`,
+`{{vars.website}}`, `{{vars.status}}`, `{{vars.cancel_reason}}`. The builder
+lists them under the trigger; tap one to copy it.
+
+The Automations page offers four dental starters: a review request two hours
+after a visit (paste your Google review link first), aftercare instructions,
+a missed-appointment follow-up, and tagging every patient who books.
+
+How it works: a database trigger (migration 073) writes each appointment change
+to `clinic_appointment_events`, so changes made anywhere are caught. The server
+fires the matching automations straight after the bot or the dashboard saves,
+and the clinic cron picks up anything left over. Each event fires once. Events
+older than six hours are dropped rather than sent late, and walk-ins without a
+WhatsApp contact are skipped.
+
+The 24-hour WhatsApp rule applies here too: a free-form message step only
+reaches a patient who messaged in the last 24 hours. For later follow-ups, use
+a Send Template step with an approved template.
+
+## Contacts and the main dashboard
+
+Every contact (Contacts → open a contact, and the inbox sidebar) shows a clinic
+card with the next appointment, visits, no-shows, last visit and a **Book**
+button. The main dashboard shows **Today at the clinic**: completed, still to
+come, awaiting confirmation, WhatsApp bookings this week, and the next four
+patients. Both only appear once Clinic setup has been saved.
 
 ## Access
 

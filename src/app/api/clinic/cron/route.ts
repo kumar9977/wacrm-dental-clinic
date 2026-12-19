@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/flows/admin-client'
 import { loadNoticeAppointment, sendNotice } from '@/lib/clinic/notify'
+import { processClinicEvents } from '@/lib/clinic/events'
 import type { ClinicSettings } from '@/lib/clinic/types'
 
 /**
@@ -13,8 +14,11 @@ import type { ClinicSettings } from '@/lib/clinic/types'
  * the configured template outside it). Each appointment is claimed with
  * a conditional UPDATE first, so overlapping cron runs never double-send.
  *
+ * It also drains the appointment-events outbox (migration 073), firing
+ * any `appointment_*` automations the bot or dashboard didn't already.
+ *
  * Auth: `x-cron-secret: $AUTOMATION_CRON_SECRET`, same as the other
- * cron endpoints. Run every 10–15 minutes.
+ * cron endpoints. Run every 1–5 minutes.
  */
 
 const MAX_PER_RUN = 200
@@ -34,6 +38,7 @@ export async function GET(request: Request) {
 
   const db = supabaseAdmin()
   const now = new Date()
+  const events = await processClinicEvents({ now })
 
   const { data: clinics, error } = await db
     .from('clinic_settings')
@@ -41,7 +46,7 @@ export async function GET(request: Request) {
     .eq('reminders_enabled', true)
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  const results = { checked: 0, sent: 0, skipped: 0, failed: 0, details: [] as unknown[] }
+  const results = { checked: 0, sent: 0, skipped: 0, failed: 0, details: [] as unknown[], events }
 
   for (const clinic of (clinics ?? []) as ClinicSettings[]) {
     const until = new Date(now.getTime() + clinic.reminder_hours_before * 3_600_000)

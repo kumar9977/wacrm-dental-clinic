@@ -1184,7 +1184,8 @@
         "duplicateError": "복제하지 못했습니다",
         "deleteError": "삭제하지 못했습니다"
       },
-      "loadFailed": "자동화를 불러오지 못했습니다"
+      "loadFailed": "자동화를 불러오지 못했습니다",
+      "clinicTemplatesTitle": "치과 템플릿"
     },
     "edit": {
       "loading": "불러오는 중...",
@@ -1263,6 +1264,30 @@
         "time_based": {
           "label": "시간 기반",
           "hint": "반복 일정에 따라"
+        },
+        "appointment_booked": {
+          "label": "예약 완료",
+          "hint": "환자가 예약함 (WhatsApp 봇 또는 대시보드)"
+        },
+        "appointment_confirmed": {
+          "label": "예약 확정",
+          "hint": "대기 중인 예약이 확정됨"
+        },
+        "appointment_rescheduled": {
+          "label": "예약 변경",
+          "hint": "예정된 예약 시간이 변경됨"
+        },
+        "appointment_cancelled": {
+          "label": "예약 취소",
+          "hint": "환자 또는 병원이 예약을 취소함"
+        },
+        "appointment_completed": {
+          "label": "진료 완료",
+          "hint": "예약이 완료로 표시됨"
+        },
+        "appointment_no_show": {
+          "label": "노쇼",
+          "hint": "예약이 노쇼로 표시됨"
         }
       },
       "trigger": "트리거",
@@ -1394,6 +1419,13 @@
         },
         "when": "{subject} 조건",
         "noUrl": "URL 없음"
+      },
+      "triggerGroups": {
+        "clinic": "치과"
+      },
+      "clinicVars": {
+        "hint": "메시지에 사용하세요. 눌러서 복사할 수 있습니다.",
+        "copied": "{name} 복사됨"
       }
     }
   },
@@ -2566,6 +2598,25 @@
       "name": "후속 리마인더",
       "description": "연락처가 24시간 이내에 답장하지 않으면 리마인더를 보냅니다.",
       "text": "다시 연락드립니다 — 다른 궁금한 점이 있으신가요? 기꺼이 도와드리겠습니다!"
+    },
+    "clinic_review_request": {
+      "name": "진료 후 리뷰 요청",
+      "description": "진료가 완료되고 2시간 후 환자에게 감사 인사와 함께 Google 리뷰를 요청합니다. 켜기 전에 리뷰 링크를 추가하세요.",
+      "text": "{first_name}님, 오늘 {clinic}을(를) 방문해 주셔서 감사합니다! 😊 진료가 만족스러우셨다면 Google 리뷰를 짧게 남겨 주시겠어요? 다른 환자분들이 저희를 찾는 데 큰 도움이 됩니다.\n\n⭐ 리뷰 남기기: (Google 리뷰 링크를 붙여 넣으세요)"
+    },
+    "clinic_aftercare": {
+      "name": "진료 후 관리 안내",
+      "description": "진료가 완료로 표시되면 바로 관리 안내를 보냅니다.",
+      "text": "{first_name}님, 오늘 {service} 진료를 받으러 와 주셔서 감사합니다. 진료 후 관리 팁:\n• 1시간 동안 음식이나 뜨거운 음료를 피하세요\n• 24시간 동안 너무 뜨겁거나 차갑거나 끈적한 음식은 피하세요\n• 오늘 밤에는 치료 부위를 부드럽게 양치하세요\n\n걱정되는 통증, 붓기, 출혈이 있으면 여기로 답장해 주세요. 저희 팀이 도와드리겠습니다. 🦷"
+    },
+    "clinic_no_show_followup": {
+      "name": "미방문 후속 연락",
+      "description": "환자가 노쇼로 표시되면 정중하게 연락하고 다시 예약하도록 안내합니다.",
+      "text": "{first_name}님, 오늘 {time} {service} 예약에 오시지 않아 연락드립니다. 별일 없으시길 바랍니다! 🙏 편하실 때 *hi*라고 답장해 주시면 새 시간을 잡아 드리겠습니다."
+    },
+    "clinic_tag_patients": {
+      "name": "예약 환자 태그",
+      "description": "예약한 모든 연락처에 태그(예: \"환자\")를 추가해 브로드캐스트 대상으로 활용하세요. 켜기 전에 태그를 선택하세요."
     }
   },
   "StarterFlows": {

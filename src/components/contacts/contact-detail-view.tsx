@@ -46,6 +46,7 @@ import { planCustomValueWrites } from '@/lib/contacts/custom-value-writes';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import { ContactReferralSourceLine } from '@/components/contacts/contact-referral-source';
+import { ContactClinicCard } from '@/components/clinic/contact-clinic-card';
 
 interface ContactDetailViewProps {
   open: boolean;
@@ -487,6 +488,9 @@ export function ContactDetailView({
               {/* Details Tab */}
               <TabsContent value="details" className="flex-1 overflow-y-auto px-4 py-3">
                 <div className="space-y-3">
+                  <ContactClinicCard
+                    contact={{ id: contact.id, name: contact.name ?? null, phone: contact.phone }}
+                  />
                   <div className="space-y-1.5">
                     <Label className="text-muted-foreground text-xs">{t('name')}</Label>
                     <Input

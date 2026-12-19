@@ -14,6 +14,7 @@ import { addDaysToKey, dateKeyIn, formatTime, toMinutes, weekdayOfKey, zonedPart
 import { formatPrice } from '@/lib/clinic/format'
 import { LIVE_STATUSES, type AppointmentSource, type ClinicSettings } from '@/lib/clinic/types'
 import {
+  kickClinicEvents,
   appointmentErrorMessage,
   notifyPatient,
   type AppointmentRow,
@@ -231,6 +232,7 @@ function AppointmentForm({
       }
 
       toast.success(isEdit ? 'Appointment updated' : 'Appointment booked')
+      kickClinicEvents()
       if (notify && contactId && id && (!isEdit || moved)) {
         const r = await notifyPatient(id, isEdit ? 'rescheduled' : 'created')
         if (r.ok) toast.success('Patient notified on WhatsApp')

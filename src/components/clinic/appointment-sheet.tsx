@@ -25,7 +25,7 @@ import { createClient } from '@/lib/supabase/client'
 import { formatDateTime, formatTime } from '@/lib/clinic/time'
 import { formatPrice } from '@/lib/clinic/format'
 import type { AppointmentStatus } from '@/lib/clinic/types'
-import { appointmentErrorMessage, notifyPatient, type AppointmentRow, type ClinicData } from '@/lib/clinic/client'
+import { appointmentErrorMessage, kickClinicEvents, notifyPatient, type AppointmentRow, type ClinicData } from '@/lib/clinic/client'
 import { Initials, SourceBadge, StatusBadge, inputClass } from './ui'
 
 export function AppointmentSheet({
@@ -91,6 +91,7 @@ function SheetBody({
     setBusy(null)
     if (error) return toast.error(appointmentErrorMessage(error))
     toast.success(`Marked as ${status.replace('_', ' ')}`)
+    kickClinicEvents()
     if (notice && a.contact_id) {
       const r = await notifyPatient(a.id, notice)
       if (r.ok) toast.success('Patient notified on WhatsApp')

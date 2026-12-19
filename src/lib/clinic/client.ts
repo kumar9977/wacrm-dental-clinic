@@ -143,3 +143,12 @@ export function appointmentErrorMessage(error: { code?: string; message?: string
   if (error.code === '42501') return "You don't have permission to change appointments."
   return error.message ?? 'Something went wrong.'
 }
+
+/**
+ * Fire `appointment_*` automations for changes just saved from the
+ * dashboard, without waiting for the cron. Fire-and-forget: the cron
+ * drains anything this misses.
+ */
+export function kickClinicEvents(): void {
+  void fetch('/api/clinic/events', { method: 'POST' }).catch(() => undefined)
+}

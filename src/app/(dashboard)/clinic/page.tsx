@@ -25,6 +25,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/hooks/use-auth'
 import { cn } from '@/lib/utils'
 import {
+  kickClinicEvents,
   appointmentErrorMessage,
   fetchAppointments,
   useAppointmentsRealtime,
@@ -145,6 +146,7 @@ export default function ClinicOverviewPage() {
     const { error } = await createClient().from('clinic_appointments').update({ status }).eq('id', a.id)
     if (error) return toast.error(appointmentErrorMessage(error))
     toast.success(`${a.patient_name}: ${status.replace('_', ' ')}`)
+    kickClinicEvents()
     load()
   }
 

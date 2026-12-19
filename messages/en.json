@@ -1184,7 +1184,8 @@
         "duplicateError": "Failed to duplicate",
         "deleteError": "Failed to delete"
       },
-      "loadFailed": "Failed to load automations"
+      "loadFailed": "Failed to load automations",
+      "clinicTemplatesTitle": "Dental clinic templates"
     },
     "edit": {
       "loading": "Loading...",
@@ -1263,6 +1264,30 @@
         "time_based": {
           "label": "Time-Based",
           "hint": "On a recurring schedule"
+        },
+        "appointment_booked": {
+          "label": "Appointment Booked",
+          "hint": "A patient books (WhatsApp bot or dashboard)"
+        },
+        "appointment_confirmed": {
+          "label": "Appointment Confirmed",
+          "hint": "A pending appointment is confirmed"
+        },
+        "appointment_rescheduled": {
+          "label": "Appointment Rescheduled",
+          "hint": "An upcoming appointment moves to a new time"
+        },
+        "appointment_cancelled": {
+          "label": "Appointment Cancelled",
+          "hint": "An appointment is cancelled by the patient or the clinic"
+        },
+        "appointment_completed": {
+          "label": "Visit Completed",
+          "hint": "An appointment is marked completed"
+        },
+        "appointment_no_show": {
+          "label": "Patient No-show",
+          "hint": "An appointment is marked as a no-show"
         }
       },
       "trigger": "Trigger",
@@ -1394,6 +1419,13 @@
         },
         "when": "when {subject}",
         "noUrl": "no url"
+      },
+      "triggerGroups": {
+        "clinic": "Dental clinic"
+      },
+      "clinicVars": {
+        "hint": "Use these in your messages. Tap one to copy it.",
+        "copied": "Copied {name}"
       }
     }
   },
@@ -2566,6 +2598,25 @@
       "name": "Follow-up Reminder",
       "description": "Send a nudge if a contact has not replied within 24 hours.",
       "text": "Just circling back — did you have any other questions for us? Happy to help!"
+    },
+    "clinic_review_request": {
+      "name": "Review request after visit",
+      "description": "Two hours after a visit is marked completed, thank the patient and ask for a Google review. Add your review link before turning it on.",
+      "text": "Hi {first_name}, thank you for visiting {clinic} today! 😊 If you were happy with your care, would you mind leaving us a quick Google review? It really helps other patients find us.\n\n⭐ Review us here: (paste your Google review link)"
+    },
+    "clinic_aftercare": {
+      "name": "Aftercare instructions",
+      "description": "Send aftercare tips as soon as a visit is marked completed.",
+      "text": "Hi {first_name}, thanks for coming in for your {service} today. A few aftercare tips:\n• No eating or hot drinks for 1 hour\n• Avoid very hot, cold or sticky food for 24 hours\n• Brush gently around the treated area tonight\n\nAny pain, swelling or bleeding that worries you? Just reply here and our team will help. 🦷"
+    },
+    "clinic_no_show_followup": {
+      "name": "Missed appointment follow-up",
+      "description": "Reach out kindly when a patient is marked as a no-show and invite them to rebook.",
+      "text": "Hi {first_name}, we missed you at your {service} appointment today at {time}. We hope everything is okay! 🙏 Reply *hi* whenever you're ready and we'll find you a new time."
+    },
+    "clinic_tag_patients": {
+      "name": "Tag booked patients",
+      "description": "Tag every contact who books (e.g. \"Patient\") so you can target them in broadcasts. Pick the tag before turning it on."
     }
   },
   "StarterFlows": {
