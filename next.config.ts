@@ -136,6 +136,23 @@ const nextConfig: NextConfig = {
    * they apply to every response regardless of which cache rule
    * matched.
    */
+  /**
+   * Same-origin Supabase proxy.
+   *
+   * `/supabase/*` is forwarded to the project's Supabase URL. With
+   * NEXT_PUBLIC_SUPABASE_PROXY=true the browser client sends its auth,
+   * REST and storage calls here instead of to `*.supabase.co`, so the
+   * app keeps working for visitors whose network blocks that domain
+   * (some Indian ISPs did in 2025) or whose ad blocker does. Server code
+   * still talks to Supabase directly. Realtime (WebSockets) can't be
+   * proxied this way and keeps using the direct URL.
+   */
+  async rewrites() {
+    const target = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+    if (!target) return [];
+    return [{ source: "/supabase/:path*", destination: `${target}/:path*` }];
+  },
+
   async headers() {
     return [
       {
