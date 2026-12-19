@@ -44,3 +44,7 @@ next-env.d.ts
 
 # supabase
 supabase/.temp/
+
+# Supabase CLI local state
+supabase/.branches/
+supabase/.temp/

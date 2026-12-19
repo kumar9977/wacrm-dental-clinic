@@ -5,6 +5,8 @@ on the clinic's website, WhatsApp opens with "hi" already typed, and the bot
 replies with a menu. It can book, reschedule and cancel visits, and send
 reports, without a receptionist.
 
+![Today overview](images/clinic/today.png)
+
 ## What patients get on WhatsApp
 
 They send "hi" (or hello, menu, book, namaste…; you can edit the list) and get
@@ -47,6 +49,12 @@ as before.
 - **Clinic setup**: profile, hours and booking rules, services and prices (with
   one-click typical dental services), dentists, holidays and leave, bot texts
   (with a live phone preview), and the website button builder.
+
+| | |
+| --- | --- |
+| ![Appointments, week view](images/clinic/calendar-week.png) | ![New appointment](images/clinic/new-appointment.png) |
+| ![Patient history and reports](images/clinic/patient-panel.png) | ![Bot settings with live preview](images/clinic/setup-bot.png) |
+| ![Website button builder](images/clinic/setup-website.png) | ![Services and prices](images/clinic/setup-services.png) |
 
 ## Setting it up
 
