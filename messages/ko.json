@@ -41,7 +41,13 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "clinicSection": "클리닉",
+    "crmSection": "CRM",
+    "clinicOverview": "오늘",
+    "clinicAppointments": "예약",
+    "clinicPatients": "환자",
+    "clinicSetup": "클리닉 설정"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -58,7 +64,11 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "clinicOverview": "오늘",
+    "clinicAppointments": "예약",
+    "clinicPatients": "환자",
+    "clinicSetup": "클리닉 설정"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"

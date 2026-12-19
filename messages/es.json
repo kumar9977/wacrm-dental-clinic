@@ -41,7 +41,13 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "clinicSection": "Clínica",
+    "crmSection": "CRM",
+    "clinicOverview": "Hoy",
+    "clinicAppointments": "Citas",
+    "clinicPatients": "Pacientes",
+    "clinicSetup": "Configuración de la clínica"
   },
   "Header": {
     "dashboard": "Panel",
@@ -58,7 +64,11 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "clinicOverview": "Hoy",
+    "clinicAppointments": "Citas",
+    "clinicPatients": "Pacientes",
+    "clinicSetup": "Configuración de la clínica"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
